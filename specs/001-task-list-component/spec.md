@@ -8,6 +8,14 @@
 
 **Input**: User description: "A reusable task list that displays task completion status, lets users toggle tasks, and provides an empty state."
 
+## Clarifications
+
+### Session 2026-12-10
+
+- Q: Should rapid repeated pointer activation of a task be suppressed? → A: Yes, suppress subsequent activation of the same task during a fixed cooldown; keep task data parent-owned.
+- Q: What cooldown should apply? → A: 300 milliseconds from the last accepted pointer activation.
+- Q: Which activations should the cooldown affect? → A: Same-task pointer activations only; other tasks and keyboard activations remain unaffected.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Review tasks and their status (Priority: P1)
@@ -61,7 +69,7 @@ A person opening a list with no tasks can tell that the list is empty.
 
 - An empty list shows the specified empty-state message.
 - A long title wraps onto additional lines and is not clipped or truncated.
-- Each distinct activation, including rapid successive activations, produces exactly one status-change request for the activated task; one activation must not cause duplicates.
+- A repeated pointer activation of the same task within 300 milliseconds of its last accepted pointer activation produces no additional status-change request. Keyboard activations and pointer activations of other tasks remain unaffected.
 - A list containing at least 100 tasks displays all entries and keeps each task operable.
 - Task identifiers are unique within the list, as required by the input data contract.
 
@@ -72,7 +80,7 @@ A person opening a list with no tasks can tell that the list is empty.
 - **FR-001**: The list MUST display the title of every supplied task as readable text.
 - **FR-002**: The list MUST distinguish completed tasks with a checkmark and strikethrough title, and MUST show incomplete tasks with an unchecked checkbox.
 - **FR-003**: A person MUST be able to request a task's completion status change by clicking its checkbox or title.
-- **FR-004**: The list MUST notify its owner of a status-change request with the identifier of the activated task, exactly once for each activation.
+- **FR-004**: The list MUST notify its owner of a status-change request with the identifier of an accepted activation exactly once. It MUST suppress repeated pointer activations of the same task within 300 milliseconds of its last accepted pointer activation. This suppression MUST NOT affect keyboard activations or pointer activations of other tasks.
 - **FR-005**: The list MUST allow keyboard users to move focus through task controls with Tab and request a status change with Space or Enter.
 - **FR-006**: Task controls MUST expose an accessible name identifying the task and its current completion status. Focus indicators MUST be visible, and status MUST NOT be communicated by color alone.
 - **FR-007**: The list MUST provide visible hover feedback for task controls.
@@ -92,7 +100,7 @@ A person opening a list with no tasks can tell that the list is empty.
 ### Measurable Outcomes
 
 - **SC-001**: In a test list of 100 tasks, 100 of 100 titles and completion states are displayed accurately, every task can be reached and activated, and a supplied status update is visible within 100 milliseconds.
-- **SC-002**: In pointer, Space, and Enter interaction tests, 100% of task activations produce exactly one status-change request for the correct task.
+- **SC-002**: In pointer, Space, and Enter interaction tests, each accepted activation produces exactly one status-change request for the correct task; repeated pointer activations of the same task within 300 milliseconds produce no additional request.
 - **SC-003**: For an empty list, the exact text "No tasks yet" is displayed in 100% of test runs.
 - **SC-004**: In tests with long titles and a 320-pixel-wide screen, all title text remains readable without truncation, clipping, or horizontal page scrolling.
 - **SC-005**: An automated accessibility audit using WCAG 2.1 AA checks reports zero violations, and keyboard checks confirm visible focus and task/status announcements.
@@ -101,6 +109,6 @@ A person opening a list with no tasks can tell that the list is empty.
 
 - Task identifiers are unique within a supplied list; titles and completion statuses are valid.
 - The list owner supplies current task data and applies a requested status change by supplying the updated task status. The list reports the requested task identifier.
-- Rapid, separate user activations are intentional separate requests; duplicate requests caused by a single activation are not.
+- The 300-millisecond suppression period starts at the last accepted pointer activation of that task and does not reset when a repeated activation is suppressed.
 - The 100-millisecond status-update target is measured from receipt of updated task data to the updated status becoming visible.
 - The applicable project constitution supplies implementation and bundle constraints; this specification describes user-observable behavior rather than prescribing implementation choices.
