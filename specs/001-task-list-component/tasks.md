@@ -15,19 +15,19 @@ All task checkboxes begin unchecked; they represent implementation work, not com
 
 **Purpose**: Establish the component package, strict TypeScript, build, and test tooling.
 
-- [ ] T001 [P] Create `src/components/TaskList/` and `dist/` directories for the component and package output.
-- [ ] T002 [P] Create `package.json` with React 18 as the peer dependency, React 18 and planned tooling as development dependencies, and test, typecheck, and build scripts.
-- [ ] T003 [P] Create `tsconfig.json` with TypeScript strict mode enabled for component source and declaration generation.
-- [ ] T004 [P] Configure `vite.config.ts` for library output, React externalization, Vitest, and emitted JavaScript and CSS names from the implementation plan.
-- [ ] T005 [P] Configure Tailwind CSS 3.4 utility scanning in `tailwind.config.cjs` and CSS processing in `postcss.config.cjs`.
+- [X] T001 [P] Create `src/components/TaskList/` and `dist/` directories for the component and package output.
+- [X] T002 [P] Create `package.json` with React 18 as the peer dependency, React 18 and planned tooling as development dependencies, and test, typecheck, and build scripts.
+- [X] T003 [P] Create `tsconfig.json` with TypeScript strict mode enabled for component source and declaration generation.
+- [X] T004 [P] Configure `vite.config.ts` for library output, React externalization, Vitest, and emitted JavaScript and CSS names from the implementation plan.
+- [X] T005 [P] Configure Tailwind CSS 3.4 utility scanning in `tailwind.config.cjs` and CSS processing in `postcss.config.cjs`.
 
 ## Phase 2: Foundational
 
 **Purpose**: Define the shared component stylesheet, public types, and export needed by all stories.
 
-- [ ] T006 Create `src/components/TaskList/TaskList.css` with Tailwind utility generation only and no global Preflight styles.
-- [ ] T007 Define and export `Task` and `TaskListProps`, and add the typed `TaskList` component shell in `src/components/TaskList/TaskList.tsx`; use `data-model.md` as the canonical definition for `Task.id`, `Task.title`, and `Task.completed`, and `contracts/task-list-api.md` for the public signatures.
-- [ ] T008 Export `TaskList`, `Task`, and `TaskListProps` from `src/components/TaskList/index.ts`.
+- [X] T006 Create `src/components/TaskList/TaskList.css` with Tailwind utility generation only and no global Preflight styles.
+- [X] T007 Define and export `Task` and `TaskListProps`, and add the typed `TaskList` component shell in `src/components/TaskList/TaskList.tsx`; use `data-model.md` as the canonical definition for `Task.id`, `Task.title`, and `Task.completed`, and `contracts/task-list-api.md` for the public signatures.
+- [X] T008 Export `TaskList`, `Task`, and `TaskListProps` from `src/components/TaskList/index.ts`.
 
 **Checkpoint**: Package configuration and the public component entry point are ready.
 
@@ -39,11 +39,11 @@ All task checkboxes begin unchecked; they represent implementation work, not com
 
 ### Tests for User Story 1
 
-- [ ] T009 [US1] Add display tests for task titles, completed and incomplete indicators, input order, and 100 supplied tasks in `src/components/TaskList/TaskList.test.tsx`.
+- [X] T009 [US1] Add display tests for task titles, completed and incomplete indicators, input order, and 100 supplied tasks in `src/components/TaskList/TaskList.test.tsx`.
 
 ### Implementation for User Story 1
 
-- [ ] T010 [US1] Render the supplied tasks as semantic `ul`/`li` entries with readable titles, a checkmark and strikethrough for completed tasks, an unchecked checkbox for incomplete tasks, and responsive wrapping styles in `src/components/TaskList/TaskList.tsx` and `src/components/TaskList/TaskList.css`.
+- [X] T010 [US1] Render the supplied tasks as semantic `ul`/`li` entries with readable titles, a checkmark and strikethrough for completed tasks, an unchecked checkbox for incomplete tasks, and responsive wrapping styles in `src/components/TaskList/TaskList.tsx` and `src/components/TaskList/TaskList.css`.
 
 **Checkpoint**: A mixed-status list, including 100 tasks and long titles, is independently reviewable.
 
@@ -55,11 +55,11 @@ All task checkboxes begin unchecked; they represent implementation work, not com
 
 ### Tests for User Story 2
 
-- [ ] T011 [US2] Add interaction and accessibility tests for one callback per accepted activation, correct task IDs, Space and Enter activation, Tab navigation, accessible task names and pressed states, focus visibility, and the 300 ms same-task pointer cooldown in `src/components/TaskList/TaskList.test.tsx`.
+- [X] T011 [US2] Add interaction and accessibility tests for one callback per accepted activation, correct task IDs, Space and Enter activation, Tab navigation, accessible task names and pressed states, focus visibility, and the 300 ms same-task pointer cooldown in `src/components/TaskList/TaskList.test.tsx`.
 
 ### Implementation for User Story 2
 
-- [ ] T012 [US2] Make each task control a `button type="button"` with an accessible name and `aria-pressed` state; call `onToggle` with its task ID, suppress only repeated same-task pointer activations within 300 ms, preserve keyboard activation, and add hover and focus-visible styles in `src/components/TaskList/TaskList.tsx` and `src/components/TaskList/TaskList.css`.
+- [X] T012 [US2] Make each task control a `button type="button"` with an accessible name and `aria-pressed` state; call `onToggle` with its task ID, suppress only repeated same-task pointer activations within 300 ms, preserve keyboard activation, and add hover and focus-visible styles in `src/components/TaskList/TaskList.tsx` and `src/components/TaskList/TaskList.css`.
 
 **Checkpoint**: Pointer and keyboard interactions report the correct toggle request and expose task state accessibly.
 
@@ -71,11 +71,11 @@ All task checkboxes begin unchecked; they represent implementation work, not com
 
 ### Tests for User Story 3
 
-- [ ] T013 [US3] Add an empty-list test that checks the exact “No tasks yet” message and absence of task controls in `src/components/TaskList/TaskList.test.tsx`.
+- [X] T013 [US3] Add an empty-list test that checks the exact “No tasks yet” message and absence of task controls in `src/components/TaskList/TaskList.test.tsx`.
 
 ### Implementation for User Story 3
 
-- [ ] T014 [US3] Add conditional empty-state rendering with the exact “No tasks yet” text and no task buttons when `tasks` is empty in `src/components/TaskList/TaskList.tsx`.
+- [X] T014 [US3] Add conditional empty-state rendering with the exact “No tasks yet” text and no task buttons when `tasks` is empty in `src/components/TaskList/TaskList.tsx`.
 
 **Checkpoint**: Empty and non-empty input states are independently covered.
 
@@ -83,8 +83,8 @@ All task checkboxes begin unchecked; they represent implementation work, not com
 
 **Purpose**: Document consumption requirements and run the complete specification validation.
 
-- [ ] T015 [P] Document the public props, React peer dependency, and compiled stylesheet usage in `src/components/TaskList/README.md`.
-- [ ] T016 Run the automated tests, TypeScript check, and production build from `package.json`; confirm no runtime console warnings, and measure `dist/TaskList.js` plus `dist/TaskList.css` together to verify the combined uncompressed size is strictly below 5,000 bytes.
+- [X] T015 [P] Document the public props, React peer dependency, and compiled stylesheet usage in `src/components/TaskList/README.md`.
+- [X] T016 Run the automated tests, TypeScript check, and production build from `package.json`; confirm no runtime console warnings, and measure `dist/TaskList.js` plus `dist/TaskList.css` together to verify the combined uncompressed size is strictly below 5,000 bytes.
 - [ ] T017 Complete the responsive and assistive-technology review using `specs/001-task-list-component/quickstart.md`, including the 320-pixel viewport, desktop layout, visible focus, screen-reader task/status announcements, and 100-task list.
 
 ## Dependencies & Execution Order
@@ -144,3 +144,7 @@ Task: T005 Configure Tailwind and PostCSS in tailwind.config.cjs and postcss.con
 - Tests are included per the explicit user-provided implementation breakdown.
 - `data-model.md` is the canonical source for constrained task fields; T007 cites each field explicitly.
 - Task checkboxes remain unchecked until implementation work is completed.
+
+## Phase 7: Convergence
+
+- [ ] T018 Complete and record manual 320-pixel and desktop responsive validation plus real assistive-technology verification for visible focus and task/status announcements in `specs/001-task-list-component/quickstart.md` per SC-004 and SC-005 (partial)

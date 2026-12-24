@@ -1,0 +1,43 @@
+{
+  "name": "task-list-component",
+  "private": true,
+  "type": "module",
+  "module": "./dist/TaskList.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/TaskList.js"
+    },
+    "./styles.css": "./dist/TaskList.css"
+  },
+  "peerDependencies": {
+    "react": ">=18 <19",
+    "react-dom": ">=18 <19"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "axe-core": "^4.10.2",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.5.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8",
+    "vite-plugin-dts": "^4.5.4"
+  },
+  "scripts": {
+    "test": "vitest",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && node -e \"const fs=require('fs'); if(fs.existsSync('dist/style.css')) fs.renameSync('dist/style.css','dist/TaskList.css')\"",
+    "bundle-check": "node -e \"const fs=require('fs'); const js=fs.statSync('dist/TaskList.js').size; const css=fs.statSync('dist/TaskList.css').size; const bytes=js+css; console.log('Combined bundle: '+bytes+' bytes'); if(bytes>=5000) process.exit(1)\""
+  }
+}
